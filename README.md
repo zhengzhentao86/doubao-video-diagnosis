@@ -114,3 +114,11 @@ A：可以。报告里有「可复制脚本骨架」，你把产品换成你自�
 ---
 
 有问题随时问助教～
+
+---
+
+## 报告模板（跨平台统一版式）
+
+- 所有 HTML 报告都由 `assets/report-template.html` 固定生成：**只填数据，不改样式**（配色、字体、圆角、间距、class 全部锁定），不引用任何外部资源，断网即可打开。
+- 无论使用豆包、Codex、Claude 还是 WorkBuddy，同一份 Skill 产出的报告版式完全一致；填充规则与交付自检见 `references/report-style-guide.md`。
+

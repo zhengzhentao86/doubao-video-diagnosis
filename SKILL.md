@@ -132,6 +132,12 @@ mediakit-cli video video-understand-router \
 
 用互动数据/后台数据验证模型结论（见框架第四节映射表），然后按报告结构出 HTML。
 
+**报告版式硬约束（跨平台强制，Codex / Claude / WorkBuddy 等任何执行环境产出必须一致）：**
+
+- 必须以 [assets/report-template.html](assets/report-template.html) 为**唯一样式来源**：复制后只替换占位内容、按注释整体复制时间轴/卡片，禁止修改 `<style>`、配色、字体、圆角、间距与 class 名，禁止自造组件或写内联样式，禁止引用任何外部 CSS/JS/字体/CDN，报告必须断网可打开。
+- 填充规则、设计 token、组件清单与交付前自检，统一遵照 [references/report-style-guide.md](references/report-style-guide.md)，交付前逐条过自检清单。
+- 报告八段结构（概览/原片/0-3 秒/3-30 秒/信任/CTA/脚本骨架/一句话总结）以模板区块为准；数据缺失保留区块写"待补充"，不得留占位符残留或删样式。
+
 ---
 
 ## S6 执行流程（多视频对比）
@@ -159,5 +165,7 @@ mediakit-cli video video-understand-router \
 
 ## 参考文件
 
+- `assets/report-template.html`：HTML 报告**唯一样式模板**（统一版式 v1，禁止改样式，复制填数据）
+- `references/report-style-guide.md`：跨平台统一版式规范、设计 token、组件清单与交付自检
 - `references/diagnosis-framework.md`：九维诊断表 + 指标映射 + 报告结构 + 反模式
 - `references/video-understand-prompt.md`：video-understand-router 的分析指令模板（必读，第3步用）
