@@ -1,43 +1,20 @@
-# 短视频诊断 Skill（S5）· Short Video Diagnosis & Teardown Skill
+# 短视频诊断 S5｜抖音爆款视频拆解、AI 拉片与带货视频分析
 
-![license](https://img.shields.io/badge/license-MIT-green)
-![skill](https://img.shields.io/badge/skill-S5-blue)
-![platforms](https://img.shields.io/badge/works%20with-Doubao%20%7C%20Claude%20Code%20%7C%20Codex-8A5CF6)
-![lang](https://img.shields.io/badge/lang-%E4%B8%AD%E6%96%87%20%7C%20English-orange)
+Short video diagnosis and shot-by-shot analysis for Douyin creators · [English](README_EN.md) · [郑镇涛 AI 电商技能库](https://zhengzhentao86.github.io/ai-ecommerce-skills/)
 
-> **一句话**：丢一条抖音视频（链接或本地文件），自动下载 → 逐秒抽帧 → 多模态拉片，输出一份 HTML 诊断报告，告诉你「这条为什么火 / 为什么差，下一条具体怎么改」。
+> 拆解这条带货视频，点出前三秒最值得改的一处，给我一版能直接补拍的镜头。
 
-> **In one line (EN)**: Give it one Douyin / TikTok video link or a local file. It downloads the video, extracts frames second by second, runs a multimodal teardown, and writes a self-contained HTML diagnosis report — *why this video works (or fails), and exactly how to shoot the next one.*
+**输出示例（教学演示）**　00:00–00:03，画面只有人脸，口播说“今天分享一个好东西”。00:04 才看到单手开盖。建议把 00:04 的动作前移到第一帧，保留拎包的另一只手，让观众看见为什么需要单手开盖。下一版只换开头，同口径比较 3 秒留存。
 
-**关键词 / Keywords**：抖音视频拆解、短视频诊断、爆款视频分析、视频拉片、分镜拆解、内容归因、抖音电商、短视频内容策略、豆包 Skill、Claude Code Skill、Codex Skill、AI Agent Skill、short video diagnosis, video teardown, video breakdown, Douyin video analysis, TikTok video analysis, frame-by-frame analysis, shot-by-shot breakdown, content teardown, viral video analysis, multimodal video understanding, AI agent skill, e-commerce content strategy, creator tools, HTML report
+**准备材料**　一条有权分析的本地视频或可访问的抖音链接。完整报告需要能同时读画面与声音的视频理解工具，抽帧需 FFmpeg。
 
-| 项目 / Item | 说明 / Detail |
-|---|---|
-| 适用平台 / Works with | 豆包（Doubao）、Claude Code、Codex，以及任意支持 `SKILL.md` 的 AI Agent |
-| 输入 / Input | 抖音分享链接、本地视频文件、一批视频 |
-| 输出 / Output | 自包含 HTML 诊断报告：逐秒时间线 + 四问归因（为什么停 / 看 / 信 / 买）+ 可复制脚本骨架 |
-| 耗时 / Time | 单条约 3–5 分钟（视频越长越久） |
-| 依赖 / Requires | 联网 + `ffmpeg` + 多模态视频理解能力 |
-| 门槛 / For | 不用写代码、不用懂剪辑，说人话就行 |
-
----
-
-## 30 秒安装 / Install in 30 seconds
+[下载完整安装包](https://github.com/zhengzhentao86/doubao-video-diagnosis/releases/latest/download/doubao-video-diagnosis.zip) · [安装指南](docs/INSTALLATION.md) · [使用案例](docs/EXAMPLES.md) · [常见问题](docs/FAQ.md) · [场景选择](docs/USE-CASES.md)
 
 ```bash
-git clone https://github.com/zhengzhentao86/doubao-video-diagnosis.git
-# 把整个 doubao-video-diagnosis 文件夹放进你的 skills 目录即可（豆包 / Claude Code / Codex 通用）
+npx skills add zhengzhentao86/doubao-video-diagnosis
 ```
 
-装好后直接说：
-
-```
-帮我拆解这条视频：https://www.douyin.com/video/xxxxxxxxx
-```
-
-> 如果这个 Skill 帮到你，点个 ⭐ Star 是最好的支持；想系统学 AI 电商，看文末知识库。
-
----
+[问问镇涛](https://github.com/zhengzhentao86/wenwen-zhentao) · [多视频对比复盘 S6](https://github.com/zhengzhentao86/doubao-video-comparison)
 
 ## 仓库里有什么 / What's inside
 
@@ -200,13 +177,13 @@ A：抖音、TikTok、视频号、小红书等短视频，只要能拿到文件�
 A：会。每条归因后面都跟可执行改法，最后还有一份可复制的脚本骨架。
 
 **Q：需要 API Key 吗？**
-A：不需要额外 Key，依赖运行环境自带的视频理解能力与 `ffmpeg`。
+A：完整诊断需要音画理解能力与 FFmpeg，服务授权和费用随宿主而定。
 
 **Q (EN)：What does this skill do?**
 A: It tears down a single short video frame by frame and produces an HTML report explaining hook, pacing, trust building, and call-to-action, with a reusable script skeleton.
 
 **Q (EN)：Does it work outside Chinese platforms?**
-A: Yes — any short video you can download or link works (TikTok, Reels, Shorts).
+A: Use a supported, accessible file. Link access depends on the host.
 
 ---
 
