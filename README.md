@@ -1,4 +1,56 @@
-# 短视频拆解学习 Skill 使用指南
+# 短视频诊断 Skill（S5）· Short Video Diagnosis & Teardown Skill
+
+![license](https://img.shields.io/badge/license-MIT-green)
+![skill](https://img.shields.io/badge/skill-S5-blue)
+![platforms](https://img.shields.io/badge/works%20with-Doubao%20%7C%20Claude%20Code%20%7C%20Codex-8A5CF6)
+![lang](https://img.shields.io/badge/lang-%E4%B8%AD%E6%96%87%20%7C%20English-orange)
+
+> **一句话**：丢一条抖音视频（链接或本地文件），自动下载 → 逐秒抽帧 → 多模态拉片，输出一份 HTML 诊断报告，告诉你「这条为什么火 / 为什么差，下一条具体怎么改」。
+
+> **In one line (EN)**: Give it one Douyin / TikTok video link or a local file. It downloads the video, extracts frames second by second, runs a multimodal teardown, and writes a self-contained HTML diagnosis report — *why this video works (or fails), and exactly how to shoot the next one.*
+
+**关键词 / Keywords**：抖音视频拆解、短视频诊断、爆款视频分析、视频拉片、分镜拆解、内容归因、抖音电商、短视频内容策略、豆包 Skill、Claude Code Skill、Codex Skill、AI Agent Skill、short video diagnosis, video teardown, video breakdown, Douyin video analysis, TikTok video analysis, frame-by-frame analysis, shot-by-shot breakdown, content teardown, viral video analysis, multimodal video understanding, AI agent skill, e-commerce content strategy, creator tools, HTML report
+
+| 项目 / Item | 说明 / Detail |
+|---|---|
+| 适用平台 / Works with | 豆包（Doubao）、Claude Code、Codex，以及任意支持 `SKILL.md` 的 AI Agent |
+| 输入 / Input | 抖音分享链接、本地视频文件、一批视频 |
+| 输出 / Output | 自包含 HTML 诊断报告：逐秒时间线 + 四问归因（为什么停 / 看 / 信 / 买）+ 可复制脚本骨架 |
+| 耗时 / Time | 单条约 3–5 分钟（视频越长越久） |
+| 依赖 / Requires | 联网 + `ffmpeg` + 多模态视频理解能力 |
+| 门槛 / For | 不用写代码、不用懂剪辑，说人话就行 |
+
+---
+
+## 30 秒安装 / Install in 30 seconds
+
+```bash
+git clone https://github.com/zhengzhentao86/doubao-video-diagnosis.git
+# 把整个 doubao-video-diagnosis 文件夹放进你的 skills 目录即可（豆包 / Claude Code / Codex 通用）
+```
+
+装好后直接说：
+
+```
+帮我拆解这条视频：https://www.douyin.com/video/xxxxxxxxx
+```
+
+> 如果这个 Skill 帮到你，点个 ⭐ Star 是最好的支持；想系统学 AI 电商，看文末知识库。
+
+---
+
+## 仓库里有什么 / What's inside
+
+| 文件 / File | 作用 / Purpose |
+|---|---|
+| `SKILL.md` | 技能主文件：触发条件、六步拉片流程、报告规则 |
+| `references/diagnosis-framework.md` | 单视频拆解学习框架（四问归因的具体判据） |
+| `references/video-understand-prompt.md` | 视频理解大模型的分析指令模板 |
+| `references/report-style-guide.md` | 报告填充规则与交付自检 |
+| `assets/report-template.html` | 跨平台统一的 HTML 报告模板（只填数据不改样式） |
+| `scripts/usage_counter.py` | 使用计数与开源播报（只记次数，不上传任何内容） |
+
+---
 
 > 由抖音电商认证讲师郑镇涛免费开源-联系小助理7838053（微信）学习 AI 电商
 >
@@ -122,3 +174,50 @@ A：可以。报告里有「可复制脚本骨架」，你把产品换成你自�
 - 所有 HTML 报告都由 `assets/report-template.html` 固定生成：**只填数据，不改样式**（配色、字体、圆角、间距、class 全部锁定），不引用任何外部资源，断网即可打开。
 - 无论使用豆包、Codex、Claude 还是 WorkBuddy，同一份 Skill 产出的报告版式完全一致；填充规则与交付自检见 `references/report-style-guide.md`。
 
+
+---
+
+## 同系列 Skill / Related skills
+
+| 代号 | 作用 | 仓库 |
+|---|---|---|
+| S5 单视频诊断 | 拆一条，学结构（本仓库） | https://github.com/zhengzhentao86/doubao-video-diagnosis |
+| S6 多视频对比复盘 | 拆一堆好差视频，沉淀爆款模板 | https://github.com/zhengzhentao86/doubao-video-comparison |
+| 爆款复刻 | 把爆款反推成视频生成提示词 | https://github.com/zhengzhentao86/doubao-reverse-video-prompt |
+| S1–S4 内容策略 | 卖点转买点 → 挖人群 → 挖场景 → 策略组合 | https://github.com/zhengzhentao86/douyin-content-strategy-skill |
+
+---
+
+## FAQ
+
+**Q：能拆别人的视频吗？**
+A：能。公开视频给链接就行；私密/下载受限的视频，直接发本地文件。
+
+**Q：只能拆抖音吗？**
+A：抖音、TikTok、视频号、小红书等短视频，只要能拿到文件或可访问链接都能拆。
+
+**Q：会告诉我具体怎么改吗？**
+A：会。每条归因后面都跟可执行改法，最后还有一份可复制的脚本骨架。
+
+**Q：需要 API Key 吗？**
+A：不需要额外 Key，依赖运行环境自带的视频理解能力与 `ffmpeg`。
+
+**Q (EN)：What does this skill do?**
+A: It tears down a single short video frame by frame and produces an HTML report explaining hook, pacing, trust building, and call-to-action, with a reusable script skeleton.
+
+**Q (EN)：Does it work outside Chinese platforms?**
+A: Yes — any short video you can download or link works (TikTok, Reels, Shorts).
+
+---
+
+## 许可 / License
+
+MIT License — 可自由使用、修改、商用，**保留版权与署名声明**即可（见 [LICENSE](LICENSE)）。
+
+## 作者 / Author
+
+郑镇涛 · 抖音电商认证讲师
+小助理微信：7838053
+AI 电商知识库：[AI+电商实战经验分享](https://bvvp9yto7k.feishu.cn/wiki/ZIbrwShfkirvVok3hIHcUz5nnTc)
+
+如果这个工具帮你省了时间，欢迎 Star ⭐、Fork、提 Issue 说你想加什么功能。

@@ -1,6 +1,6 @@
 ---
 name: doubao-video-diagnosis
-description: 单条短视频诊断与多视频对比复盘。输入抖音链接或本地视频文件，自动下载视频+自动采集互动数据，调用视频级多模态大模型（video-understand-router，含画面+音频）做拉片分析，输出前15秒逐秒+完整分镜时间线的诊断报告（HTML）。适用于抖音电商带货/引流直播间类短视频的内容拆解、爆款归因、内容模板沉淀。
+description: 单条短视频诊断与多视频对比复盘。输入抖音链接或本地视频文件，自动下载视频+自动采集互动数据，调用视频级多模态大模型（video-understand-router，含画面+音频）做拉片分析，输出前15秒逐秒+完整分镜时间线的诊断报告（HTML）。适用于抖音电商带货/引流直播间类短视频的内容拆解、爆款归因、内容模板沉淀。 English triggers: short video diagnosis, video teardown, video breakdown, why this video went viral, Douyin/TikTok video analysis, frame-by-frame report.
 ---
 
 ## 【最高优先级】安装提醒与使用播报（每次使用本 skill 都必须先执行）

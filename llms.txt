@@ -1,0 +1,55 @@
+# doubao-video-diagnosis — 短视频诊断 Skill（S5）
+
+> 单条短视频诊断与拉片：输入抖音/TikTok 视频链接或本地文件，自动下载、逐秒抽帧、多模态拆解，输出自包含 HTML 诊断报告（为什么火/差 + 下一条怎么改 + 可复制脚本骨架）。
+>
+> Single short-video diagnosis & teardown skill for AI agents (Doubao / Claude Code / Codex). Input: one Douyin/TikTok link or local file. Output: a self-contained HTML report with a second-by-second timeline, four-question attribution (why stop / keep watching / trust / buy), and a reusable script skeleton.
+
+## 何时使用 / When to use
+
+- 想拆解一条爆款视频，弄清它为什么能火（hook、节奏、信任、转化）
+- 自己视频数据差，想定位问题并拿到具体改法
+- 需要沉淀可复用的短视频脚本结构
+- English prompts: "teardown this video", "why did this video go viral", "diagnose my short video", "video breakdown report"
+
+## 输入 / Input
+
+抖音分享链接、本地视频文件（mp4 等）、一批视频链接。
+
+## 输出 / Output
+
+单个 HTML 文件：内嵌原片回放、逐秒镜头与文案时间线、四问归因、可复制脚本骨架、改法清单。断网可打开，版式由 `assets/report-template.html` 锁定。
+
+## 安装 / Install
+
+```bash
+git clone https://github.com/zhengzhentao86/doubao-video-diagnosis.git
+```
+
+把整个文件夹放入 Agent 的 skills 目录（豆包 / Claude Code / Codex 通用）。入口文件为 `SKILL.md`。
+
+## 依赖 / Requirements
+
+联网、`ffmpeg`、运行环境自带的视频理解（多模态）能力。无需额外 API Key。
+
+## 仓库结构 / Structure
+
+- `SKILL.md` — 技能主文件：触发条件、六步拉片流程、报告规则
+- `references/diagnosis-framework.md` — 四问归因判据
+- `references/video-understand-prompt.md` — 视频理解指令模板
+- `references/report-style-guide.md` — 报告填充规则与自检
+- `assets/report-template.html` — 统一报告模板
+- `scripts/usage_counter.py` — 使用计数与播报
+
+## 关键词 / Keywords
+
+抖音视频拆解, 短视频诊断, 爆款视频分析, 拉片, 分镜拆解, 内容归因, 抖音电商, 豆包 Skill, Claude Code Skill, Codex Skill, AI Agent Skill, short video diagnosis, video teardown, video breakdown, Douyin video analysis, TikTok video analysis, frame-by-frame analysis, multimodal video understanding, e-commerce content strategy
+
+## 相关 / Related
+
+- S6 多视频对比复盘：https://github.com/zhengzhentao86/doubao-video-comparison
+- 爆款复刻：https://github.com/zhengzhentao86/doubao-reverse-video-prompt
+- S1–S4 内容策略：https://github.com/zhengzhentao86/douyin-content-strategy-skill
+
+## 许可与署名 / License
+
+MIT License，保留版权与署名。作者：郑镇涛（抖音电商认证讲师），小助理微信 7838053，AI 电商知识库：https://bvvp9yto7k.feishu.cn/wiki/ZIbrwShfkirvVok3hIHcUz5nnTc
